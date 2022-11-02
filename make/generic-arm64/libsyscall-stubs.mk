@@ -1,0 +1,6 @@
+DEFINES +=
+CFLAGS +=
+CXXFLAGS +=
+ASMFLAGS +=
+LDFLAGS += -lsyscall-stubs -lubsan
+TRUSTY_APP_OBJECTS += 
