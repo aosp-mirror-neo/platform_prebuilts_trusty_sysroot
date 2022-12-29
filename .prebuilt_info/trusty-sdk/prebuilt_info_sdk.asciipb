@@ -1,8 +1,8 @@
 drops {
   android_build_drop {
-    build_id: "9247722"
+    build_id: "9444334"
     target: "generic_arm"
-    source_file: "trusty_sdk-9247722.zip"
+    source_file: "trusty_sdk-9444334.zip"
   }
   dest_file: "sdk"
   version: "0.1.0"
@@ -10,4 +10,7 @@ drops {
   git_project: "platform/prebuilts/trusty/sysroot"
   git_branch: "master"
   transform: TRANSFORM_UNZIP
+  transform_options {
+    delete_directory: ""
+  }
 }

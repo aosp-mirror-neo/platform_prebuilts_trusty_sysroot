@@ -38,6 +38,9 @@
 # CLANG_BINDIR : Location of the bin/ directory of the clang to use. (Must be the
 # 		same version used to compile the SDK.) Defaults to `toolchain/clang/bin`
 # 		inside the SDK.
+# PY3 : Path to the Python 3 interpreter to use. Defaults to the `python3` found
+#       in $PATH. If the installed `python3` is older than the one Trusty used to
+#       build the SDK, some scripts used in the build process may fail.
 
 
 # Provide an error message if this makefile is run directly instead of included
@@ -53,17 +56,22 @@ LOCAL_DIR := $(patsubst %/,%,$(dir $(word $(words $(MAKEFILE_LIST)),$(MAKEFILE_L
 TRUSTY_APP_ARCH := $(notdir $(LOCAL_DIR))
 TRUSTY_APP_BUILDDIR := $(BUILDDIR)
 SDK_DIR := $(LOCAL_DIR)/../../
-LOADABLE_APP_TOOL := $(SDK_DIR)/tools/apploader_package_tool
 SDK_SYSROOT_DIR := $(SDK_DIR)/sysroots/$(TRUSTY_APP_ARCH)/
+LOADABLE_APP_TOOL := $(SDK_SYSROOT_DIR)/tools/apploader_package_tool
 
 ifeq ($(CLANG_BINDIR),)
 CLANG_BINDIR := $(SDK_DIR)/toolchain/clang/bin/
 $(warning No $$CLANG_BINDIR provided; using the default: $(CLANG_BINDIR))
 endif
 
+ifeq ($(PY3),)
+PY3 := $(shell which python3)
+$(warning No $$PY3 provided; using python3 from $$PATH: $(PY3))
+endif
+
 ARCH_arm_TOOLCHAIN_PREFIX := $(CLANG_BINDIR)/llvm-
 ARCH_arm64_TOOLCHAIN_PREFIX := $(CLANG_BINDIR)/llvm-
-MANIFEST_COMPILER := $(SDK_DIR)/tools/manifest_compiler.py
+MANIFEST_COMPILER := $(SDK_SYSROOT_DIR)/tools/manifest_compiler.py
 
 # Use the Trusty toolchain compiler and linker
 CC := $(CLANG_BINDIR)/clang
@@ -87,7 +95,7 @@ APPLOADER_SIGN_KEY_ID := $(TRUSTY_APP_SIGN_KEY_ID)
 APPLOADER_SIGN_PRIVATE_KEY_$(TRUSTY_APP_SIGN_KEY_ID)_FILE := $(TRUSTY_APP_SIGN_PRIVATE_KEY_FILE)
 else
 APPLOADER_SIGN_KEY_ID := 0
-APPLOADER_SIGN_PRIVATE_KEY_0_FILE := $(SDK_DIR)/tools/apploader_sign_test_private_key_0.der
+APPLOADER_SIGN_PRIVATE_KEY_0_FILE := $(SDK_SYSROOT_DIR)/tools/apploader_sign_test_private_key_0.der
 endif
 
 # Define macros from macros.mk needed by trusted_app.mk
