@@ -1,8 +1,8 @@
 drops {
   android_build_drop {
-    build_id: "9444334"
+    build_id: "9617175"
     target: "generic_arm"
-    source_file: "trusty_sdk-9444334.zip"
+    source_file: "trusty_sdk-9617175.zip"
   }
   dest_file: "sdk"
   version: "0.1.0"
@@ -11,6 +11,6 @@ drops {
   git_branch: "master"
   transform: TRANSFORM_UNZIP
   transform_options {
-    delete_directory: ""
+    delete_directory: "."
   }
 }
