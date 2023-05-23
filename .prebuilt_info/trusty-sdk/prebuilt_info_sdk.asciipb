@@ -1,8 +1,8 @@
 drops {
   android_build_drop {
-    build_id: "9952814"
+    build_id: "10186238"
     target: "generic_arm"
-    source_file: "trusty_sdk-9952814.zip"
+    source_file: "trusty_sdk-10186238.zip"
   }
   dest_file: "sdk"
   version: "0.1.0"
